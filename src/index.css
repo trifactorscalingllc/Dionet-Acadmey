@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Liquid Glass Gradient Backgrounds */
+.liquid-blob {
+  position: absolute;
+  z-index: -1;
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 20s infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(100px, 50px) scale(1.2); }
+  100% { transform: translate(-50px, 100px) scale(1); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(212, 175, 55, 0.3); /* Gold tint */
+  border-radius: 24px;
+}
+
+.gold-text {
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #FFA500 0%, #D4AF37 100%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+}
+
+.video-container {
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  /* Typography */
+  h1 {
+    font-size: 2rem !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  h2 {
+    font-size: 1.75rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  p {
+    font-size: 0.9rem !important;
+  }
+
+  /* Layout Spacing */
+  section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  section:first-of-type {
+    padding-top: 7rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .py-32 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  footer {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  /* Component Spacing */
+  .glass-card:not(.video-container) {
+    padding: 1.5rem !important;
+  }
+
+  .video-container {
+    margin-top: 1.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Forms & Buttons */
+  input, textarea {
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  button[type="submit"] {
+    padding-top: 0.875rem !important;
+    padding-bottom: 0.875rem !important;
+    font-size: 1rem !important;
+  }
+
+  nav {
+    padding: 0.5rem 1rem !important;
+  }
+  
+  nav .cta-button {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  /* Giant Background Text */
+  section .absolute.inset-0 span {
+    font-size: 24vw !important;
+  }
+  
+  section .absolute.inset-0 span:first-child {
+    margin-top: 10rem !important;
+  }
+
+  section .absolute.inset-0 span:last-child {
+    top: 100% !important;
+    bottom: auto !important;
+    margin-top: -85px !important;
+  }
+}
